@@ -10,6 +10,13 @@ const useAnecdoteStore = create((set, get) => ({
       const anecdote = await anecdoteService.create(content);
       set((state) => ({ anecdotes: [...state.anecdotes, anecdote] }));
     },
+
+    remove: async (id) => {
+      await anecdoteService.remove(id);
+      set((state) => ({
+        anecdotes: state.anecdotes.filter((anecdote) => anecdote.id !== id),
+      }));
+    },
     vote: async (id) => {
       const anecdote = get().anecdotes.find((anecdote) => anecdote.id === id);
       const update = await anecdoteService.update(id, {
