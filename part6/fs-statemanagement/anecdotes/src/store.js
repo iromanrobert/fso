@@ -1,5 +1,5 @@
 import { create } from "zustand";
-
+import { notificationActions } from "./notificationStore";
 import anecdoteService from "./services/anecdotes";
 
 const useAnecdoteStore = create((set, get) => ({
@@ -21,6 +21,7 @@ const useAnecdoteStore = create((set, get) => ({
           anecdote.id === id ? update : anecdote,
         ),
       }));
+      notificationActions.setNotification(`${anecdote.content}`);
     },
     setFilter: (filter) => set({ filter }),
     initialize: async () => {
