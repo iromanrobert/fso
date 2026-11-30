@@ -5,7 +5,7 @@ const AnecdoteForm = () => {
 
   const createAnecdote = async (e) => {
     e.preventDefault();
-    const content = e.target.anecdoteInput.value;
+    const content = e.target.anecdote.value;
     await add(content);
     e.target.reset();
   };
@@ -14,7 +14,7 @@ const AnecdoteForm = () => {
       <h2>create new</h2>
       <form onSubmit={createAnecdote}>
         <div>
-          <input name="anecdoteInput" data-testid="new" />
+          <input name="anecdote" data-testid="new" />
         </div>
         <button type="submit">create</button>
       </form>

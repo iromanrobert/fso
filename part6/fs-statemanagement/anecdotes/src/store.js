@@ -28,7 +28,7 @@ const useAnecdoteStore = create((set, get) => ({
           anecdote.id === id ? update : anecdote,
         ),
       }));
-      notificationActions.setNotification(`${anecdote.content}`);
+      notificationActions.setNotification(`you voted '${anecdote.content}'`);
     },
     setFilter: (filter) => set({ filter }),
     initialize: async () => {

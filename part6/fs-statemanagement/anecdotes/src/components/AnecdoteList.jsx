@@ -20,7 +20,7 @@ const AnecdoteList = () => {
             has {anecdote.votes}
             <button onClick={() => vote(anecdote.id)}>vote</button>
             {anecdote.votes === 0 && (
-              <button onClick={() => remove(anecdote.id)}>remove</button>
+              <button onClick={() => remove(anecdote.id)}>delete</button>
             )}
           </div>
         </div>
